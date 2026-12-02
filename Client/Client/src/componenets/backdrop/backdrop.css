@@ -19,8 +19,8 @@
   position: absolute;
   inset: -20%;
   background:
-    radial-gradient(40% 45% at 18% 30%, rgba(0, 168, 107, 0.18), transparent 70%),
-    radial-gradient(35% 40% at 85% 75%, rgba(212, 175, 55, 0.13), transparent 70%);
+    radial-gradient(40% 45% at 18% 30%, rgba(53, 249, 135, 0.189), transparent 70%),
+    radial-gradient(35% 40% at 85% 75%, rgba(212, 175, 55, 0.256), transparent 70%);
   animation: ggiGlowDrift 11s ease-in-out infinite alternate;
 }
 
@@ -34,8 +34,8 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(249, 230, 58, 0.08),
-    rgba(54, 154, 248, 0.08),
+    rgba(249, 230, 58, 0.108),
+    rgba(54, 154, 248, 0.081),
     transparent
   );
   transform: translateX(-150%) rotate(16deg);

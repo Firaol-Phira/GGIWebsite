@@ -33,8 +33,8 @@ export default function Projects() {
   return (
     <div className="projects-page">
       <div className="container py-5">
-        <div className="text-center mb-5">
-          <span className="ggi-pill">GOAL GATE INSTITUTION</span>
+        <div className="text-center titleOfPro mb-5">
+          
           <h1 className="projects-title mt-3">Our Projects</h1>
           <p className="text-muted mb-0">
             Micro businesses and initiatives we are building together.
