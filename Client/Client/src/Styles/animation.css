@@ -1,0 +1,138 @@
+/* ---------- Base ---------- */
+html { scroll-behavior: smooth; }
+img { max-width: 100%; height: auto; }
+
+@keyframes ggiFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes ggiFade   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ggiPop    { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes ggiFloat  { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes ggiDrift  { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes ggiShimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@keyframes ggiPulseGold { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, .55); } 70% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+@keyframes ggiPulseRed  { 0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, .6); } 70% { box-shadow: 0 0 0 8px rgba(220, 53, 69, 0); } 100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); } }
+@keyframes ggiSpinSlow { to { transform: rotate(360deg); } }
+
+/* ---------- Page entrance ---------- */
+.main-layout-container main > * { animation: ggiFade .5s ease backwards; }
+.ggi-dash-main main > * { animation: ggiFadeUp .45s ease backwards; }
+.alert { animation: ggiFadeUp .35s ease backwards; }
+
+/* ---------- Scroll reveal (added by ScrollEffects.jsx) ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Navbar ---------- */
+.ggi-navbar { transition: padding .25s ease, box-shadow .25s ease, background-color .25s ease; }
+body.is-scrolled .ggi-navbar {
+  padding-top: .35rem; padding-bottom: .35rem;
+  background: rgba(248, 249, 251, .92);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px rgba(16, 44, 87, .12);
+}
+.ggi-logo { display: inline-block; transition: transform .25s ease; }
+.ggi-logo:hover { transform: scale(1.08) rotate(-2deg); }
+
+.ggi-navbar .nav-link { position: relative; }
+.ggi-navbar .nav-link::after {
+  content: ""; position: absolute; left: 1rem; right: 1rem; bottom: .15rem; height: 2px;
+  background: var(--ggi-green); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+.ggi-navbar .nav-link:hover::after,
+.ggi-navbar .nav-link.active::after { transform: scaleX(1); }
+.ggi-navbar .navbar-collapse.show { padding: .75rem 0; }
+
+/* ---------- Buttons ---------- */
+.btn:not(.btn-close):not(.btn-sm):not(.btn-link) { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease; }
+.btn:not(.btn-close):not(.btn-link):not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(16, 44, 87, .18); }
+.btn:not(.btn-close):not(.btn-link):not(:disabled):active { transform: scale(.97); box-shadow: none; }
+.btn-group .btn:hover { transform: none; box-shadow: none; }
+
+/* ---------- Hero ---------- */
+.ggi-hero {
+  position: relative; overflow: hidden;
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  background: linear-gradient(135deg, #102c57 0%, #0b2147 55%, #0f4a68 100%);
+}
+.ggi-hero::before, .ggi-hero::after {
+  content: ""; position: absolute; border-radius: 50%; pointer-events: none; opacity: .35;
+}
+.ggi-hero::before { width: 380px; height: 380px; top: -140px; right: -100px; background: radial-gradient(circle, #1b7a9c, transparent 70%); animation: ggiFloat 9s ease-in-out infinite; }
+.ggi-hero::after  { width: 300px; height: 300px; bottom: -120px; left: -90px; background: radial-gradient(circle, #d4af37, transparent 70%); opacity: .18; animation: ggiFloat 11s ease-in-out infinite reverse; }
+.ggi-hero .container { position: relative; z-index: 1; }
+
+.ggi-hero .col-lg-6 > * { animation: ggiFadeUp .7s ease backwards; }
+.ggi-hero .col-lg-6 > *:nth-child(1) { animation-delay: .05s; }
+.ggi-hero .col-lg-6 > *:nth-child(2) { animation-delay: .15s; }
+.ggi-hero .col-lg-6 > *:nth-child(3) { animation-delay: .25s; }
+.ggi-hero .col-lg-6 > *:nth-child(4) { animation-delay: .35s; }
+.ggi-hero .ggi-btn-gold { animation: ggiPulseGold 2.6s ease-out 1.5s infinite; }
+
+.ggi-member-card { animation: ggiFadeUp .8s ease .3s backwards, ggiFloat 6s ease-in-out 1.2s infinite; box-shadow: 0 20px 40px rgba(0, 0, 0, .25); }
+.ggi-member-card li { transition: transform .2s ease; }
+.ggi-member-card li:hover { transform: translateX(6px); }
+
+/* ---------- Cards, CTA, contact ---------- */
+.ggi-cta { padding: clamp(2.5rem, 7vw, 4.5rem) 1.25rem; }
+.ggi-cta::after { animation: ggiFloat 10s ease-in-out infinite; }
+
+.contact-info-card, .send-message-card { transition: transform .25s ease, box-shadow .25s ease; }
+.contact-info-card:hover, .send-message-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(16, 44, 87, .14) !important; }
+.info-icon-box { transition: transform .25s ease, background-color .25s ease; }
+li:hover > .info-icon-box { transform: scale(1.12) rotate(-6deg); background: #d3efe2; }
+
+/* ---------- Footer ---------- */
+.ggi-footer a { transition: color .2s ease, transform .2s ease; }
+.ggi-footer a:hover { transform: translateX(4px); }
+
+/* ---------- Login / change password ---------- */
+body .ggi-auth {
+  background: linear-gradient(-45deg, #102c57, #0b2147, #0f4a68, #102c57);
+  background-size: 400% 400%; animation: ggiDrift 18s ease infinite;
+}
+.ggi-auth-card { animation: ggiFadeUp .6s ease backwards; box-shadow: 0 25px 60px rgba(0, 0, 0, .35) !important; }
+
+/* ---------- Dashboard ---------- */
+.ggi-side-link { transition: background-color .2s ease, padding-left .2s ease, color .2s ease; }
+.ggi-side-link:hover { padding-left: 1.15rem; }
+.ggi-side-link .bi { transition: transform .2s ease; }
+.ggi-side-link:hover .bi { transform: scale(1.2); }
+.ggi-side-link .badge.text-bg-danger { animation: ggiPulseRed 2s ease-out infinite; }
+
+.ggi-topbar { transition: box-shadow .25s ease; }
+.ggi-topbar .text-end .fw-semibold { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ggi-panel { transition: box-shadow .25s ease, transform .25s ease; }
+.ggi-panel.h-100:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(16, 44, 87, .13); }
+
+.ggi-month { animation: ggiPop .35s ease backwards; transition: transform .2s ease, box-shadow .2s ease; }
+.ggi-month:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 18px rgba(16, 44, 87, .14); }
+.ggi-month.overdue { animation: ggiPop .35s ease backwards, ggiPulseRed 2.4s ease-out 1s infinite; }
+
+.ggi-table tbody tr { transition: background-color .15s ease; }
+.badge { transition: transform .15s ease; }
+
+/* ---------- Skeleton loader (add class "skeleton" to a placeholder div) ---------- */
+.skeleton {
+  min-height: 1rem; border-radius: .5rem;
+  background: linear-gradient(90deg, #e8edf5 25%, #f6f8fc 37%, #e8edf5 63%);
+  background-size: 300% 100%; animation: ggiShimmer 1.4s ease infinite;
+}
+.spinner-border { animation-duration: .7s; }
+
+/* ---------- Back to top ---------- */
+.scroll-top {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1500;
+  width: 46px; height: 46px; border: 0; border-radius: 50%;
+  background: var(--ggi-navy); color: var(--ggi-gold); font-size: 1.2rem;
+  box-shadow: 0 8px 20px rgba(16, 44, 87, .3);
+  opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, background-color .2s ease;
+}
+.scroll-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.scroll-top:hover { background: var(--ggi-green); color: #fff; }
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}

@@ -1,0 +1,60 @@
+.ggi-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;   /* never blocks clicks or text */
+  z-index: 0;             /* below the content, which is z-index 2 */
+}
+
+.ggi-backdrop__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Soft moving emerald and gold light pools */
+.ggi-backdrop__glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 45% at 18% 30%, rgba(0, 168, 107, 0.18), transparent 70%),
+    radial-gradient(35% 40% at 85% 75%, rgba(212, 175, 55, 0.13), transparent 70%);
+  animation: ggiGlowDrift 11s ease-in-out infinite alternate;
+}
+
+/* Diagonal light sweep */
+.ggi-backdrop__sweep {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 28%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(249, 230, 58, 0.08),
+    rgba(54, 154, 248, 0.08),
+    transparent
+  );
+  transform: translateX(-150%) rotate(16deg);
+  animation: ggiSweepAcross 7s ease-in-out infinite;
+}
+
+@keyframes ggiGlowDrift {
+  from { transform: translate(-2%, -2%) scale(1); }
+  to   { transform: translate(2%, 2%) scale(1.05); }
+}
+
+@keyframes ggiSweepAcross {
+  0%        { transform: translateX(-150%) rotate(16deg); }
+  65%, 100% { transform: translateX(450%) rotate(16deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ggi-backdrop__glow,
+  .ggi-backdrop__sweep {
+    animation: none !important;
+  }
+}
