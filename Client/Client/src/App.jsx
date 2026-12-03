@@ -24,7 +24,7 @@ import Projects from "./pages/Projects/Projects";
 import ProjectManager from "./componenets/secretary/Project/projectManager";
 import StatementMatch from "./componenets/Finance/Statement/StatementMatch";
 import Report from "./componenets/Finance/Report/Report";
-
+import PaymentResult from "./componenets/memeber/PaymentResult/PaymentResult";
 const ComingSoon = ({ title }) => (
   <div className="text-center py-5">
     <h1 className="h3 ggi-page-title">{title}</h1>
@@ -122,6 +122,7 @@ export default function App() {
           path="/member/pay-monthly"
           element={<Contribute key="m" type="monthly" />}
         />
+        <Route path="/member/payment-result" element={<PaymentResult />} />
         <Route
           path="/member/pay-yearly"
           element={<Contribute key="y" type="yearly" />}
