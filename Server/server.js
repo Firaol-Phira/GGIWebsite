@@ -9,6 +9,7 @@ const errorHandler = require("./src/middleware/errorHandler");
 const chapaController = require("./src/controllers/chapaController");
 
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL }));
