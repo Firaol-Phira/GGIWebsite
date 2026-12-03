@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import "./banner.css";
 import AnimatedBackdrop from "../backdrop/AnimatedBackdrop";
 
+
 function Banner() {
   return (
     <section className="ggi-banner text-center">
       <AnimatedBackdrop />
+     
 
       <div className="container ggi-banner__inner d-flex flex-column align-items-center text-center">
         <p className="ggi-banner__tag">

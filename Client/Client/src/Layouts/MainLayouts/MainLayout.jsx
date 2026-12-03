@@ -14,6 +14,7 @@ function MainLayout() {
       </main>
 
       <MainFooter />
+
     </div>
   );
 }

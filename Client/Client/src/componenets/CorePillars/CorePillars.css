@@ -1,91 +1,212 @@
-/* Core Pillars Section Styles */
+/* ---------- Core pillars: "How GGI works" ----------
+   No media queries: auto-fit grids, flex-wrap and clamp() do the responsive work. */
 
-.core-pillars-section {
-  background-color: #F8F9FA; /* Clean Off-White Background */
+.ggi-pillars {
+  --pl-navy: #0F2C59;
+  --pl-green: #00A86B;
+  --pl-gold: #D4AF37;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  background:
+    radial-gradient(40rem 22rem at 100% 0%, rgba(0, 168, 107, .07), transparent 70%),
+    radial-gradient(34rem 20rem at 0% 100%, rgba(212, 175, 55, .09), transparent 70%),
+    #F8F9FA;
 }
 
-/* Subtitle Tag Accent (Matches Hero accent bar) */
-.section-subtitle-badge {
-  color: #D4AF37; /* Metallic Gold */
+/* ---------- Header ---------- */
+.pl-head { max-width: 52rem; margin: 0 auto clamp(2.2rem, 5vw, 3.5rem); text-align: center; }
+.pl-head > * { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.pl-head.pl-in > * { opacity: 1; transform: none; }
+.pl-head.pl-in > :nth-child(2) { transition-delay: .12s; }
+.pl-head.pl-in > :nth-child(3) { transition-delay: .24s; }
+
+.pl-badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: .35rem 1rem;
+  border: 1px solid rgba(212, 175, 55, .6);
+  border-radius: 99px;
+  background: rgba(212, 175, 55, .1);
+  color: #9a7b14;
+  font-size: .85rem;
   font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  border-left: 3px solid #D4AF37;
-  padding-left: 10px;
-}
-
-/* Heading Typography */
-.section-title {
-  color: #0F2C59; /* Deep Navy */
-}
-
-.section-lead {
-  color: #4A5568;
-}
-
-/* Individual Pillar Cards */
-.pillar-card {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(15, 44, 89, 0.08) !important;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.pillar-card:hover {
-  transform: translateY(-6px);
-
-  box-shadow: 0 12px 24px rgba(15, 44, 89, 0.12) !important;
-  border-color: #00A86B !important; /* Emerald Green hover border */
-}
-
-/* Pillar Icon Container */
-.pillar-icon-box {
-  width: 56px;
-  height: 56px;
-  background-color: rgba(0, 168, 107, 0.12); /* Subtle Green fill */
-  color: #00A86B; /* Emerald Green Icon */
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.pillar-card:hover .pillar-icon-box {
-  background-color: #00A86B;
-  color: #FFFFFF;
-}
-
-.pillar-card-title {
-  color: #0F2C59; /* Deep Navy */
-  font-size: 1.25rem;
-}
-
-.pillar-card-desc {
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-/* Highlight Green Callout Box (Exact match to Hero Card) */
-.pillar-callout-box {
-  background-color: #00A86B; /* Emerald Green */
-  border-left: 7px solid #D4AF37; /* Gold Left Accent */
-
-}
-
-.callout-tag {
-  color: #D4AF37; /* Gold */
-  font-size: 0.85rem;
-  letter-spacing: 1px;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
+.pl-title {
+  margin: 0 0 1rem;
+  color: var(--pl-navy);
+  font-size: clamp(1.8rem, 4.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.pl-title span { color: var(--pl-green); }
+.pl-lead { margin: 0 auto; max-width: 42rem; color: #4A5568; font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.65; text-wrap: balance; }
 
-/* Action Gold Button */
-.btn-gold-action {
-  background-color: #D4AF37 ;
-  color: #0F2C59 ;
-  border: 1px solid #D4AF37 ;
-  transition: all 0.25s ease-in-out;
+/* ---------- Steps ---------- */
+.pl-steps {
+  list-style: none;
+  margin: 0 0 clamp(2.5rem, 6vw, 4rem);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
 }
 
-.btn-gold-action:hover {
-  background-color: #0F2C59 ;
-  color: #F8F9FA ;
-  border-color: #0F2C59 ;
+.pl-step {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1.6rem 1.8rem;
+  border-radius: 1.2rem;
+  background: #fff;
+  border: 1px solid rgba(15, 44, 89, .08);
+  box-shadow: 0 4px 16px rgba(15, 44, 89, .07);
+  opacity: 0;
+  transform: translateY(46px) scale(.97);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease, border-color .3s ease;
+  transition-delay: calc(var(--i) * 130ms), calc(var(--i) * 130ms), 0s, 0s;
+}
+.pl-steps.pl-in .pl-step { opacity: 1; transform: none; }
+
+/* Gold bar that draws across the top */
+.pl-step::before {
+  content: "";
+  position: absolute; left: 0; top: 0; height: 4px; width: 100%;
+  background: linear-gradient(90deg, var(--pl-gold), var(--pl-green));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .9s ease;
+  transition-delay: calc(var(--i) * 130ms + 400ms);
+}
+.pl-steps.pl-in .pl-step::before { transform: scaleX(1); }
+
+.pl-step:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(15, 44, 89, .16); border-color: rgba(0, 168, 107, .5); transition-delay: 0s; }
+
+/* Big outline number in the corner */
+.pl-num {
+  position: absolute; right: 1rem; top: .4rem;
+  font-size: 4.2rem; font-weight: 800; line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(15, 44, 89, .1);
+  transition: transform .4s ease, -webkit-text-stroke-color .3s ease;
+}
+.pl-step:hover .pl-num { transform: translateX(-8px) scale(1.08); -webkit-text-stroke-color: rgba(0, 168, 107, .45); }
+
+/* Icon */
+.pl-icon {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 60px; height: 60px; margin-bottom: 1.2rem;
+  border-radius: 50%;
+  background: rgba(0, 168, 107, .12);
+  color: var(--pl-green);
+  font-size: 1.6rem;
+  transition: background-color .3s ease, color .3s ease, transform .4s ease;
+}
+.pl-icon::after {                       /* soft pulsing ring */
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--pl-green); opacity: 0;
+  animation: plRing 2.8s ease-out infinite;
+  animation-delay: calc(var(--i, 0) * .4s);
+}
+.pl-step:hover .pl-icon { background: var(--pl-green); color: #fff; transform: rotate(-8deg) scale(1.1); }
+
+.pl-step h3 { margin: 0 0 .6rem; color: var(--pl-navy); font-size: 1.2rem; font-weight: 700; }
+.pl-step p { margin: 0; color: #4A5568; font-size: .96rem; line-height: 1.65; }
+
+@keyframes plRing {
+  0%   { transform: scale(1);   opacity: .55; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ---------- Facts ---------- */
+.pl-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border-radius: 1.2rem;
+  background: var(--pl-navy);
+  box-shadow: 0 16px 40px rgba(15, 44, 89, .25);
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.pl-facts.pl-in { opacity: 1; transform: none; }
+
+.pl-fact { text-align: center; padding: .5rem 1rem; }
+.pl-fact strong {
+  display: block;
+  color: var(--pl-gold);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;     /* digits don't jitter while counting */
+}
+.pl-fact span { display: block; margin-top: .4rem; color: rgba(248, 249, 250, .82); font-size: .95rem; }
+.pl-fact + .pl-fact { border-left: 1px solid rgba(255, 255, 255, .14); }
+
+/* ---------- Call to action ---------- */
+.pl-call {
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: clamp(1.6rem, 4vw, 2.8rem);
+  border-radius: 1.4rem;
+  border-left: 7px solid var(--pl-gold);
+  background: linear-gradient(120deg, #00A86B, #008f5a);
+  color: #fff;
+  box-shadow: 0 18px 44px rgba(0, 168, 107, .3);
+  opacity: 0; transform: translateY(40px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.pl-call.pl-in { opacity: 1; transform: none; }
+.pl-call::after {                         /* floating soft circle */
+  content: ""; position: absolute; right: -60px; top: -80px;
+  width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 70%);
+  animation: plFloat 8s ease-in-out infinite;
+  pointer-events: none;
+}
+.pl-call > * { position: relative; z-index: 1; }
+
+.pl-call-text { flex: 1 1 320px; }
+.pl-call-tag { display: inline-block; margin-bottom: .5rem; color: #fff3c4; font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.pl-call h3 { margin: 0 0 .5rem; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; }
+.pl-call p { margin: 0; max-width: 40rem; color: rgba(255, 255, 255, .9); line-height: 1.6; }
+
+.pl-call-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.pl-btn {
+  position: relative; overflow: hidden;
+  display: inline-block; text-decoration: none;
+  padding: .85rem 1.7rem; border-radius: 10px; font-weight: 700;
+  border: 2px solid transparent;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+}
+.pl-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 0, 0, .25); }
+.pl-btn:active { transform: scale(.97); box-shadow: none; }
+
+.pl-btn--gold { background: var(--pl-gold); color: var(--pl-navy); }
+.pl-btn--gold::before {                   /* light sweep across the button */
+  content: ""; position: absolute; top: 0; left: 0; width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: plShine 3.6s ease-in-out 1.2s infinite;
+}
+.pl-btn--gold:hover { background: var(--pl-navy); color: #fff; }
+
+.pl-btn--line { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .7); }
+.pl-btn--line:hover { background: #fff; color: var(--pl-navy); }
+
+@keyframes plShine { 0%, 55% { transform: translateX(-160%) skewX(-20deg); } 100% { transform: translateX(420%) skewX(-20deg); } }
+@keyframes plFloat { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-24px, 18px); } }
+
+/* ---------- Reduce motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pl-head > *, .pl-step, .pl-facts, .pl-call { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .pl-step::before { transform: scaleX(1); transition: none; }
+  .pl-icon::after, .pl-btn--gold::before, .pl-call::after { animation: none; }
 }

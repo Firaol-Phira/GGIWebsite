@@ -1,54 +1,170 @@
-.projects-page { background: var(--ggi-bg, #f8f9fb); min-height: 60vh; }
-.projects-title { color: var(--ggi-navy, #102c57); font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.4rem); 
-font-size:2.5rem ;
+.projects-page { background: var(--ggi-bg, #f8f9fb); min-height: 60vh; overflow-x: clip; }
+.projects-title {
+  color: var(--ggi-navy, #102c57);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
 }
+.titleOfPro { margin-top: 3rem; margin-bottom: 3.5rem !important; }
 .projects-empty { background: #fff; border-radius: 1rem; box-shadow: 0 2px 10px rgba(16, 44, 87, .08); }
 
+/* ================= Shared layout =================
+   No media queries: flex-wrap puts the halves side by side when there is
+   room and stacks them (image first) on small screens. */
 .project-card {
-  height: 100%; display: flex; flex-direction: column; background: #fff;
-  border-radius: 1rem; overflow: hidden; box-shadow: 0 2px 10px rgba(16, 44, 87, .08);
-  opacity: 0; animation: projectIn .5s ease forwards;
-  transition: transform .2s ease, box-shadow .2s ease;
+  display: flex;
+  flex-wrap: wrap;
+  animation: projectIn .6s ease both;
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
 }
-.project-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(16, 44, 87, .16); }
-@keyframes projectIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .project-img {
-  position: relative; aspect-ratio: 16 / 10; background: #dfe5f0;
-  display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #9aa7bf;
+  position: relative;
+  flex: 1 1 300px;
+  padding: 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 3rem;
+  color: #9aa7bf;
 }
-.project-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: .75rem;
+  position: sticky;
+  top: 5.5rem;
+  transition: transform .45s ease, box-shadow .3s ease;
+}
+.project-img > i { align-self: center; padding: 3rem 0; }
 
 .project-status {
-  position: absolute; top: .75rem; left: .75rem; color: #fff; font-size: .78rem; font-weight: 700;
+  position: absolute; top: 1.6rem; left: 1.6rem; z-index: 1;
+  color: #fff; font-size: .78rem; font-weight: 700;
   padding: .25rem .75rem; border-radius: 99px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
 }
-.project-status.static { position: static; display: inline-block; }
 .pj-planned { background: #6b7280; }
 .pj-ongoing { background: var(--ggi-green, #00a86b); }
 .pj-completed { background: var(--ggi-navy, #102c57); }
 
-.project-body { padding: 1.25rem; display: flex; flex-direction: column; flex-grow: 1; }
-.project-body h2 { font-size: 1.15rem; font-weight: 700; color: var(--ggi-navy, #102c57); }
-.project-body p { color: #4a5568; flex-grow: 1; }
-.project-more { align-self: flex-start; border: 0; background: none; padding: 0; font-weight: 700; color: var(--ggi-green, #00a86b); }
+.project-body {
+  flex: 1.5 1 340px;
+  min-width: 0;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.project-body h2 {
+  position: relative;
+  padding-bottom: .7rem;
+  margin-bottom: .9rem;
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  font-weight: 800;
+  color: var(--ggi-navy, #102c57);
+  overflow-wrap: anywhere;
+  transition: color .25s ease;
+}
+.project-body h2::after {
+  content: "";
+  position: absolute; left: 0; bottom: 0;
+  width: 48px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--ggi-gold, #d4af37), var(--ggi-green, #00a86b));
+  transition: width .35s ease;
+}
+.project-card:hover .project-body h2::after { width: 110px; }
+
+/* ---------- Summary (always visible) ---------- */
+.project-summary {
+  font-weight: 600;
+  line-height: 1.65;
+  color: #2d3748;
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Full description (opens smoothly) ---------- */
+.project-more-wrap {
+  display: grid;
+  grid-template-rows: 0fr;          /* closed */
+  transition: grid-template-rows .4s ease;
+}
+.project-more-wrap.show { grid-template-rows: 1fr; }   /* open */
+.project-more-inner { overflow: hidden; min-height: 0; }
+
+.project-desc {
+  margin: 0 0 1rem;
+  white-space: pre-wrap;            /* keeps the secretary's line breaks */
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+  color: #4a5568;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .3s ease .1s, transform .3s ease .1s;
+}
+.project-more-wrap.show .project-desc { opacity: 1; transform: none; }
+
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.project-more { border: 0; background: none; padding: 0; font-weight: 700; color: var(--ggi-green, #00a86b); }
 .project-more:hover { text-decoration: underline; }
 
-.project-modal {
-  position: fixed; inset: 0; z-index: 2000; background: rgba(8, 20, 45, .75);
-  display: flex; align-items: center; justify-content: center; padding: 1rem;
+/* ================= Look 1: NO BOX (look-open) ================= */
+.look-open .project-card {
+  background: transparent;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #dde4f0;
 }
-.project-modal-card {
-  position: relative; background: #fff; border-radius: 1rem; width: 100%; max-width: 640px;
-  max-height: 90vh; overflow-y: auto;
+.look-open .col-12:last-child .project-card { border-bottom: 0; }
+.look-open .project-img img { box-shadow: 0 14px 34px rgba(16, 44, 87, .2); }
+.look-open .project-card:hover .project-img img { transform: scale(1.03); box-shadow: 0 20px 44px rgba(16, 44, 87, 0.195); }
+.look-open .project-card:hover .project-body h2 { color: var(--ggi-green, #00a86b); }
+
+/* ================= Look 2: ANIMATED BOX (look-box) ================= */
+.look-box .project-card {
+  background: #fff;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 10px rgba(16, 44, 87, .08);
 }
-.project-modal-card img { width: 100%; max-height: 300px; object-fit: cover; display: block; }
-.project-desc { white-space: pre-wrap; line-height: 1.7; color: #2d3748; }
-.project-close {
-  position: absolute; top: .75rem; right: .75rem; width: 38px; height: 38px; border: 0; border-radius: 50%;
-  background: rgba(255, 255, 255, .9); z-index: 1;
+.look-box .project-img { background: #eef2f8; }
+.look-box .project-img img { box-shadow: 0 6px 18px rgba(16, 44, 87, .15); }
+.look-box .project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 175, 55, .55);
+  box-shadow: 0 18px 40px rgba(16, 44, 87, .18);
 }
-.titleOfPro{
-  margin-top: 3rem;
-   margin-bottom: 5rem !important;
+.look-box .project-card:hover .project-img img { transform: scale(1.04); }
+
+/* ================= Entrance animation ================= */
+@keyframes projectIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes projectReveal { from { opacity: 0; transform: translateY(46px); } to { opacity: 1; transform: none; } }
+@keyframes slideFromLeft { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: none; } }
+@keyframes slideFromRight { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: none; } }
+
+@supports (animation-timeline: view()) {
+  .project-card {
+    animation: projectReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  .project-img {
+    animation: slideFromLeft linear both;
+    animation-timeline: view();
+    animation-range: entry 25% entry 75%;
+  }
+  .project-body {
+    animation: slideFromRight linear both;
+    animation-timeline: view();
+    animation-range: entry 25% entry 75%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .project-img, .project-body { animation: none !important; opacity: 1; transform: none; }
+  .project-card, .project-img img, .project-body h2::after,
+  .project-more-wrap, .project-desc { transition: none; }
 }

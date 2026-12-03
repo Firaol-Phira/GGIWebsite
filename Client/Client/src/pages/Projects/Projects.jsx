@@ -3,17 +3,89 @@ import { Link } from "react-router-dom";
 import api, { errorMessage } from "../../services/api";
 import "./Projects.css";
 
+const LOOK = "open"; // "open" = no box, "box" = animated box
+
 const STATUS = {
   planned: { label: "Planned", cls: "pj-planned" },
   ongoing: { label: "Ongoing", cls: "pj-ongoing" },
   completed: { label: "Completed", cls: "pj-completed" },
 };
 
+function ProjectCard({ p, index }) {
+  const [open, setOpen] = useState(false);
+
+  const text = (p.description || "").trim();
+  // Preview: the summary, or the start of the description if there is no summary
+  const preview =
+    (p.summary || "").trim() ||
+    (text.length > 200 ? `${text.slice(0, 200).trim()}…` : text);
+  const hasMore =
+    !!text && (p.summary ? text !== p.summary.trim() : text.length > 200);
+
+  return (
+    <article
+      className="project-card"
+      style={{ animationDelay: `${Math.min(index, 9) * 70}ms` }}
+    >
+      {/* Left: image, always at the top */}
+      <div className="project-img">
+        {p.image_path ? (
+          <img
+            src={`/uploads/projects/${p.image_path}`}
+            alt={p.title}
+            loading="lazy"
+          />
+        ) : (
+          <i className="bi bi-briefcase" />
+        )}
+        <span className={`project-status ${STATUS[p.status].cls}`}>
+          {STATUS[p.status].label}
+        </span>
+      </div>
+
+      {/* Right: summary first, full description on demand */}
+      <div className="project-body">
+        <h2>{p.title}</h2>
+
+        {(p.summary || !open) && (
+          <p className="project-summary">{preview || "Details coming soon."}</p>
+        )}
+
+        {hasMore && (
+          <div className={`project-more-wrap ${open ? "show" : ""}`}>
+            <div className="project-more-inner">
+              <p className="project-desc">{text}</p>
+            </div>
+          </div>
+        )}
+
+        <div className="project-actions">
+          {hasMore && (
+            <button
+              type="button"
+              className="project-more"
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? "Show less" : "Read more"}
+              <i
+                className={`bi ${open ? "bi-chevron-up" : "bi-chevron-down"} ms-1`}
+              />
+            </button>
+          )}
+          <Link to="/contact" className="btn ggi-btn-navy rounded-pill px-4">
+            Ask about this project
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Projects() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [open, setOpen] = useState(null);
 
   useEffect(() => {
     api
@@ -23,21 +95,13 @@ export default function Projects() {
       .finally(() => setLoading(false));
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => e.key === "Escape" && setOpen(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
   return (
-    <div className="projects-page">
+    <div className={`projects-page look-${LOOK}`}>
       <div className="container py-5">
         <div className="text-center titleOfPro mb-5">
-          
           <h1 className="projects-title mt-3">Our Projects</h1>
           <p className="text-muted mb-0">
-            Micro businesses and initiatives we are building together.
+            Micro Finance and initiatives we are building together.
           </p>
         </div>
 
@@ -57,80 +121,12 @@ export default function Projects() {
 
         <div className="row g-4">
           {items.map((p, i) => (
-            <div className="col-12 " key={p.id}>
-              <article
-                className="project-card"
-                style={{ animationDelay: `${Math.min(i, 9) * 70}ms` }}
-              >
-                <div className="project-img">
-                  {p.image_path ? (
-                    <img
-                      src={`/uploads/projects/${p.image_path}`}
-                      alt={p.title}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <i className="bi bi-briefcase" />
-                  )}
-                  <span className={`project-status ${STATUS[p.status].cls}`}>
-                    {STATUS[p.status].label}
-                  </span>
-                </div>
-                <div className="project-body">
-                  <h2>{p.title}</h2>
-                  <p>{p.summary || "Details coming soon."}</p>
-                  <button className="project-more" onClick={() => setOpen(p)}>
-                    Learn more <i className="bi bi-arrow-right" />
-                  </button>
-                </div>
-              </article>
+            <div className="col-12" key={p.id}>
+              <ProjectCard p={p} index={i} />
             </div>
           ))}
         </div>
       </div>
-
-      {open && (
-        <div
-          className="project-modal"
-          onClick={() => setOpen(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div
-            className="project-modal-card"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              className="project-close"
-              onClick={() => setOpen(null)}
-              aria-label="Close"
-            >
-              <i className="bi bi-x-lg" />
-            </button>
-            {open.image_path && (
-              <img
-                src={`/uploads/projects/${open.image_path}`}
-                alt={open.title}
-              />
-            )}
-            <div className="p-4">
-              <span
-                className={`project-status static ${STATUS[open.status].cls}`}
-              >
-                {STATUS[open.status].label}
-              </span>
-              <h2 className="h4 mt-2">{open.title}</h2>
-              <p className="project-desc">{open.description || open.summary}</p>
-              <Link
-                to="/contact"
-                className="btn ggi-btn-navy rounded-pill px-4"
-              >
-                Ask about this project
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
