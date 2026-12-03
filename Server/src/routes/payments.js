@@ -3,6 +3,7 @@ const { protect, authorizeRoles } = require("../middleware/auth");
 const c = require("../controllers/paymentController");
 const s = require("../controllers/statementController");
 const r = require("../controllers/reportController");
+const ch = require("../controllers/chapaController");
 
 router.use(protect);
 
@@ -10,6 +11,8 @@ router.use(protect);
 router.get("/mine", c.myPayments);
 router.get("/my-status", c.myStatus);
 router.post("/submit", c.submitPayment);
+router.post("/pay", ch.pay);
+router.get("/chapa/verify", ch.verifyMine);
 
 // Finance and admin
 router.get("/unpaid", authorizeRoles("admin", "finance"), c.unpaid);

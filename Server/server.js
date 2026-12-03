@@ -1,29 +1,48 @@
 require("dotenv").config();
+const path = require("path");
 const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
+const rateLimit = require("express-rate-limit");
 const pool = require("./src/config/db");
 const errorHandler = require("./src/middleware/errorHandler");
-const path = require("path");
+const chapaController = require("./src/controllers/chapaController");
 
 const app = express();
 
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL }));
-app.use(express.json());
+app.use(
+  express.json({
+    limit: "2mb",
+    verify: (req, res, buf) => {
+      if (req.originalUrl.startsWith("/api/chapa/webhook")) req.rawBody = buf;
+    },
+  }),
+);
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", service: "Goal Gate API" });
 });
-app.use(express.json({ limit: "2mb" }));
+
+// Public: Chapa's servers call this (no login). Rate limited.
+app.post(
+  "/api/chapa/webhook",
+  rateLimit({ windowMs: 60 * 1000, max: 120 }),
+  chapaController.webhook,
+);
+
 app.use("/api/auth", require("./src/routes/auth"));
 app.use("/api/users", require("./src/routes/users"));
 app.use("/api/members", require("./src/routes/members"));
 app.use("/api/settings", require("./src/routes/settings"));
 app.use("/api/payments", require("./src/routes/payments"));
 app.use("/api/contact", require("./src/routes/contact"));
-// Only the gallery folder is public
-app.use("/uploads/gallery", express.static(path.join(__dirname, "uploads", "gallery"), { maxAge: "7d" }));
+// Only the gallery and project folders are public
+app.use(
+  "/uploads/gallery",
+  express.static(path.join(__dirname, "uploads", "gallery"), { maxAge: "7d" }),
+);
 app.use("/api/gallery", require("./src/routes/gallery"));
 app.use(
   "/uploads/projects",

@@ -154,3 +154,7 @@ ALTER TABLE payments
 ALTER TABLE payments
   MODIFY payment_type ENUM('monthly','yearly','other') NOT NULL,
   ADD COLUMN reason VARCHAR(255) NULL AFTER note;
+
+
+  ALTER TABLE payments
+  MODIFY status ENUM('awaiting','pending','approved','rejected') NOT NULL DEFAULT 'pending';
