@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5174,
-    allowedHosts: ["export-path-exactly-alcohol.trycloudflare.com"],
+    allowedHosts: ["trycloudflare.com"],
     proxy: {
       "/uploads": "http://localhost:5000",
 
