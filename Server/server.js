@@ -26,6 +26,7 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", service: "Goal Gate API" });
 });
 
+app.get("/api/chapa/return", chapaController.returnRedirect);
 // Public: Chapa's servers call this (no login). Rate limited.
 app.post(
   "/api/chapa/webhook",

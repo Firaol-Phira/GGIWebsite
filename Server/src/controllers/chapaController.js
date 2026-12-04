@@ -220,7 +220,7 @@ exports.pay = async (req, res, next) => {
         email: req.user.email,
       },
 
-      return_url: `${process.env.CLIENT_URL}/member/payment-result?tx_ref=${tx_ref}`,
+      return_url: `${process.env.PUBLIC_API_URL || process.env.CLIENT_URL}/api/chapa/return?tx_ref=${tx_ref}`,
 
       customization: {
         title: "GGI Contribution",
@@ -462,4 +462,11 @@ exports.webhook = async (req, res) => {
     console.error("Chapa webhook error:", err.message);
     return res.sendStatus(500);
   }
+};
+// GET /api/chapa/return   (public: Chapa sends the member's browser here, we pass them on)
+exports.returnRedirect = (req, res) => {
+  const ref = String(req.query.tx_ref || req.query.trx_ref || "")
+    .replace(/[^A-Za-z0-9_-]/g, "")
+    .slice(0, 100);
+  res.redirect(`${process.env.CLIENT_URL}/member/payment-result?tx_ref=${ref}`);
 };
